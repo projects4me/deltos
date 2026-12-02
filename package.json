@@ -1,0 +1,49 @@
+{
+  "name": "deltos",
+  "version": "1.0.0",
+  "description": "Projects4Me Docs editor schema, shared by the Prometheus editor and the Hermes collab server",
+  "main": "index.js",
+  "browser": {
+    "./src/random.js": "./src/random.browser.js"
+  },
+  "files": [
+    "index.js",
+    "src"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@tiptap/core": "2.27.3",
+    "@tiptap/extension-link": "2.27.3",
+    "@tiptap/extension-table": "2.27.3",
+    "@tiptap/extension-table-cell": "2.27.3",
+    "@tiptap/extension-table-header": "2.27.3",
+    "@tiptap/extension-table-row": "2.27.3",
+    "@tiptap/extension-task-item": "2.27.3",
+    "@tiptap/extension-task-list": "2.27.3",
+    "@tiptap/extension-underline": "2.27.3",
+    "@tiptap/html": "2.27.3",
+    "@tiptap/pm": "2.27.3",
+    "@tiptap/starter-kit": "2.27.3",
+    "yjs": "13.6.33"
+  },
+  "devDependencies": {
+    "@tiptap/core": "2.27.3",
+    "@tiptap/extension-link": "2.27.3",
+    "@tiptap/extension-table": "2.27.3",
+    "@tiptap/extension-table-cell": "2.27.3",
+    "@tiptap/extension-table-header": "2.27.3",
+    "@tiptap/extension-table-row": "2.27.3",
+    "@tiptap/extension-task-item": "2.27.3",
+    "@tiptap/extension-task-list": "2.27.3",
+    "@tiptap/extension-underline": "2.27.3",
+    "@tiptap/html": "2.27.3",
+    "@tiptap/pm": "2.27.3",
+    "@tiptap/starter-kit": "2.27.3",
+    "yjs": "13.6.33"
+  }
+}
