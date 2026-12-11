@@ -34,7 +34,7 @@ browser (the `browser` field swaps in `globalThis.crypto`).
 |---|---|
 | `editorExtensions()` | The Tiptap extensions: StarterKit (history off, Collaboration owns undo), Underline, Link, tables, task lists, the suggestion marks `suggestionInsert` / `suggestionDelete`, `proposedBlock` and `BlockId` |
 | `EDITOR_FIELD` | `'default'`: the Y.XmlFragment that holds the editor content |
-| `SUGGESTION_ATTRIBUTES` | The suggestion attributes (§2.2): `id`, `source`, `authorId`, `actedFor`, `requestId`, `reason`, `createdAt`, rendered as `data-suggestion-id` and `data-suggestion-<name in lower case>` |
+| `SUGGESTION_ATTRIBUTES` | The suggestion attributes (§2.2): `id`, `source`, `authorId`, `actedFor`, `requestId`, `reason`, `createdAt`, rendered as `data-suggestion-id` and `data-suggestion-<name in lower case>`. `ownerOnly` (boolean, default `false`) is also on marks and `proposedBlock`: `true` for a proactive suggestion that only `actedFor` may accept, reject or edit; it renders as `data-owner-only="true"` (omitted when `false`) and is parsed back |
 
 ### Rendering
 

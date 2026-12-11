@@ -1,6 +1,8 @@
 /**
  * The attributes every suggestion carries, on the suggestion marks and on the
- * proposed block (contract §2.2).
+ * proposed block (contract §2.2). `ownerOnly` is separate: it is a boolean
+ * (`data-owner-only`), true for a proactive suggestion that only `actedFor` may
+ * accept, reject or edit.
  */
 
 const SUGGESTION_ATTRIBUTES = ['id', 'source', 'authorId', 'actedFor', 'requestId', 'reason', 'createdAt'];
@@ -26,6 +28,14 @@ function suggestionAttributes() {
 				: { [htmlName]: values[attribute] })
 		};
 	}
+	attributes.ownerOnly = {
+		default: false,
+		parseHTML: (element) => {
+			const value = element.getAttribute('data-owner-only');
+			return value !== null && (value === '' || value.toLowerCase() === 'true');
+		},
+		renderHTML: (values) => (values.ownerOnly === true ? { 'data-owner-only': 'true' } : {})
+	};
 	return attributes;
 }
 

@@ -43,6 +43,7 @@ test('proposedBlock parses back from section[data-proposed-block]', () => {
 		blockId: 'pb0000000001',
 		op: 'delete',
 		streaming: true,
+		ownerOnly: false,
 		id: 's_2',
 		source: 'agent',
 		authorId: 'agent-1',
@@ -80,4 +81,27 @@ test('an unknown op set through the API renders as insert', () => {
 test('a plain section is not a proposed block', () => {
 	const json = generateJSON('<section><p>x</p></section>', extensions);
 	assert.equal(json.content[0].type, 'paragraph');
+});
+
+test('ownerOnly round-trips through HTML and JSON and defaults to false', () => {
+	const block = (attrs) => proposed({ op: 'insert', id: 's_4', ...attrs }, [paragraph('x', 'p00000000001')]);
+	const html = generateHTML(block({ ownerOnly: true }), extensions);
+	assert.match(html, /data-owner-only="true"/);
+	assert.equal(generateJSON(html, extensions).content[0].attrs.ownerOnly, true);
+
+	const plain = generateHTML(block({}), extensions);
+	assert.doesNotMatch(plain, /data-owner-only/);
+	assert.equal(generateJSON(plain, extensions).content[0].attrs.ownerOnly, false);
+
+	const mark = { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'a', marks: [{ type: 'suggestionInsert', attrs: { id: 's_5', ownerOnly: true } }] }] }] };
+	const markHtml = generateHTML(mark, extensions);
+	assert.match(markHtml, /data-owner-only="true"/);
+	assert.equal(generateJSON(markHtml, extensions).content[0].content[0].marks[0].attrs.ownerOnly, true);
+});
+
+test('ownerOnly parses a bare or upper-case true and treats other values as false', () => {
+	const parse = (value) => generateJSON(`<section data-proposed-block data-suggestion-id="s_6" data-suggestion-op="insert" ${value}><p>x</p></section>`, extensions).content[0].attrs.ownerOnly;
+	assert.equal(parse('data-owner-only="TRUE"'), true);
+	assert.equal(parse('data-owner-only'), true);
+	assert.equal(parse('data-owner-only="false"'), false);
 });
