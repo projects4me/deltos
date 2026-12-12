@@ -20,6 +20,7 @@ const BLOCK_TYPES = Object.freeze([
 	'taskList',
 	'blockquote',
 	'codeBlock',
+	'diagram',
 	'horizontalRule',
 	'table',
 	'proposedBlock'

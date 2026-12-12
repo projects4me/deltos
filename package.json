@@ -1,6 +1,6 @@
 {
   "name": "deltos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Projects4Me Docs editor schema, shared by the Prometheus editor and the Hermes collab server",
   "main": "index.js",
   "browser": {
