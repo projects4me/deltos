@@ -10,6 +10,7 @@ const { BLOCK_ID_ATTRIBUTE, BLOCK_TYPES, BlockId, blockIdRule, isBlockType, newB
 const { blockIdChanges, normalizeTransaction } = require('./src/normalize-prosemirror');
 const { normalizeFragment, normalizeYDoc } = require('./src/normalize-ydoc');
 const { PROPOSED_BLOCK_OPS, ProposedBlock } = require('./src/proposed-block');
+const { DIAGRAM_LANGUAGES, Diagram } = require('./src/diagram');
 const { META_MAP, SCHEMA_VERSION, SCHEMA_VERSION_KEY, readSchemaVersion, writeSchemaVersion } = require('./src/schema-version');
 const { MIGRATIONS, migrate } = require('./src/migrations');
 
@@ -31,6 +32,8 @@ module.exports = {
 	normalizeYDoc,
 	PROPOSED_BLOCK_OPS,
 	ProposedBlock,
+	DIAGRAM_LANGUAGES,
+	Diagram,
 	META_MAP,
 	SCHEMA_VERSION,
 	SCHEMA_VERSION_KEY,

@@ -5,9 +5,15 @@
  */
 const { SCHEMA_VERSION, readSchemaVersion, writeSchemaVersion } = require('./schema-version');
 const { normalizeYDoc } = require('./normalize-ydoc');
+const { codeBlocksToDiagrams } = require('./code-block-diagrams');
 
 const MIGRATIONS = Object.freeze([
-	Object.freeze({ from: 0, description: 'give every block a unique block id', run: (ydoc) => normalizeYDoc(ydoc) })
+	Object.freeze({ from: 0, description: 'give every block a unique block id', run: (ydoc) => normalizeYDoc(ydoc) }),
+	Object.freeze({
+		from: 1,
+		description: 'turn code blocks in a diagram language (mermaid) into diagram blocks',
+		run: (ydoc) => codeBlocksToDiagrams(ydoc)
+	})
 ]);
 
 /**

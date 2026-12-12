@@ -9,7 +9,7 @@ Consume it as a git dependency pinned to a tag:
 
 ```json
 "dependencies": {
-  "deltos": "github:projects4me/deltos#v1.0.0"
+  "deltos": "github:projects4me/deltos#v1.1.0"
 }
 ```
 
@@ -32,7 +32,7 @@ browser (the `browser` field swaps in `globalThis.crypto`).
 
 | Export | What it is |
 |---|---|
-| `editorExtensions()` | The Tiptap extensions: StarterKit (history off, Collaboration owns undo), Underline, Link, tables, task lists, the suggestion marks `suggestionInsert` / `suggestionDelete`, `proposedBlock` and `BlockId` |
+| `editorExtensions()` | The Tiptap extensions: StarterKit (history off, Collaboration owns undo), Underline, Link, tables, task lists, the suggestion marks `suggestionInsert` / `suggestionDelete`, `proposedBlock`, `diagram` and `BlockId` |
 | `EDITOR_FIELD` | `'default'`: the Y.XmlFragment that holds the editor content |
 | `SUGGESTION_ATTRIBUTES` | The suggestion attributes (§2.2): `id`, `source`, `authorId`, `actedFor`, `requestId`, `reason`, `createdAt`, rendered as `data-suggestion-id` and `data-suggestion-<name in lower case>`. `ownerOnly` (boolean, default `false`) is also on marks and `proposedBlock`: `true` for a proactive suggestion that only `actedFor` may accept, reject or edit; it renders as `data-owner-only="true"` (omitted when `false`) and is parsed back |
 
@@ -47,7 +47,7 @@ browser (the `browser` field swaps in `globalThis.crypto`).
 
 | Export | What it is |
 |---|---|
-| `BLOCK_TYPES` | The node types with a `blockId`: `paragraph`, `heading`, `bulletList`, `orderedList`, `taskList`, `blockquote`, `codeBlock`, `horizontalRule`, `table`, `proposedBlock`. List items, task items, table rows and cells have none |
+| `BLOCK_TYPES` | The node types with a `blockId`: `paragraph`, `heading`, `bulletList`, `orderedList`, `taskList`, `blockquote`, `codeBlock`, `diagram`, `horizontalRule`, `table`, `proposedBlock`. List items, task items, table rows and cells have none |
 | `BLOCK_ID_ATTRIBUTE`, `BlockId` | The `blockId` attribute and the extension that adds it to the block types; it renders as `data-block-id` and is parsed back from it. It is not copied on a split |
 | `newBlockId()` | A new id: 12 random characters `[0-9a-z]` from `crypto.getRandomValues` |
 | `isBlockType(name)` | Whether a node type carries a block id |
@@ -82,16 +82,25 @@ is parsed from `section[data-proposed-block]`. Only the definition and the HTML 
 node view and the no-nesting rule (no proposed block or suggestion marks inside) belong to the editor and the
 server.
 
+### Diagram block
+
+`Diagram` (`DIAGRAM_LANGUAGES` = `mermaid`) is the node `diagram`: a diagram kept as its source text. Group `block`,
+content `text*` with no marks (like a code block), attributes `blockId` and `language` (default `mermaid`; an unknown
+language reads as `mermaid`). It renders as `<pre data-type="diagram" data-block-id="…" data-language="mermaid">source</pre>`
+and is parsed back from `pre[data-type="diagram"]` with its whitespace; a plain `<pre>` stays a code block.
+`renderContent` puts the source in `plainText`, so search and AI read it. Only the definition and the HTML live here:
+the editor renders the diagram and the collab server stores it.
+
 ### Schema version and migrations (§2.4)
 
 | Export | What it is |
 |---|---|
-| `SCHEMA_VERSION` | `1` |
+| `SCHEMA_VERSION` | `2` |
 | `META_MAP`, `SCHEMA_VERSION_KEY` | Where the version is stored (`meta`, `schemaVersion`), for a caller that observes that key; read and write it through the functions below |
 | `readSchemaVersion(ydoc)` | `meta.schemaVersion` of a Y.Doc; `0` when missing; throws on a value that is not a non-negative integer |
 | `writeSchemaVersion(ydoc, version)` | Stores it (not written when unchanged) |
-| `MIGRATIONS` | The ordered steps; step `N` takes a state from version `N` to `N + 1`. Step 0 → 1 normalizes block ids |
-| `migrate(ydoc)` | Runs every step from the stored version up to `SCHEMA_VERSION` in one Yjs transaction and stores the version. Returns `{status, from, to}`: `migrated`, `current` (nothing written) or `too_new` (a state from a newer schema, left untouched; the caller refuses to load it). A Yjs transaction does not roll back: when `migrate` throws, the caller discards the Y.Doc and does not save it |
+| `MIGRATIONS` | The ordered steps; step `N` takes a state from version `N` to `N + 1`. Step 0 → 1 normalizes block ids; step 1 → 2 turns code blocks whose `language` is `mermaid` into `diagram` blocks (language matched ignoring case and surrounding whitespace), keeping their block id and source. A code block holding anything but text is left as it is |
+| `migrate(ydoc)` | Runs every step from the stored version up to `SCHEMA_VERSION` in one Yjs transaction and stores the version. Returns `{status, from, to}`: `migrated`, `current` (nothing written) or `too_new` (a state from a newer schema, left untouched; the caller refuses to load it). A Yjs transaction does not roll back: when `migrate` throws, the caller discards the Y.Doc and does not save it. Only one writer (the collab server, holding the doc) may run it: a step that replaces nodes loses concurrent edits inside them, and clients on an older schema are refused (`too_new` on their side) |
 
 ## Versioning rule
 

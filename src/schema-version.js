@@ -7,7 +7,7 @@
  * The version of this schema. A change to what is stored raises it and adds a
  * migration (see migrations.js).
  */
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 const META_MAP = 'meta';
 const SCHEMA_VERSION_KEY = 'schemaVersion';
 

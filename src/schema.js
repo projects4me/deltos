@@ -1,7 +1,7 @@
 /**
  * The editor schema of the Prometheus Docs editor and the collab server:
  * StarterKit, Underline, Link, tables, task lists, the two suggestion marks,
- * block ids and the proposed block.
+ * block ids, the proposed block and the diagram block.
  */
 const { Mark, mergeAttributes } = require('@tiptap/core');
 const StarterKit = require('@tiptap/starter-kit').default;
@@ -17,6 +17,7 @@ const { EDITOR_FIELD } = require('./editor-field');
 const { SUGGESTION_ATTRIBUTES, suggestionAttributes } = require('./suggestion-attributes');
 const { BlockId } = require('./block-id');
 const { ProposedBlock } = require('./proposed-block');
+const { Diagram } = require('./diagram');
 
 /**
  * This function builds a suggestion mark. `id` renders as
@@ -73,6 +74,7 @@ function editorExtensions() {
 		SuggestionInsert,
 		SuggestionDelete,
 		ProposedBlock,
+		Diagram,
 		BlockId
 	];
 }

@@ -19,7 +19,7 @@ test('newBlockId does not repeat', () => {
 
 test('the block types are the ones of contract §2.1, and all exist in the schema', () => {
 	assert.deepEqual([...BLOCK_TYPES].sort(), [
-		'blockquote', 'bulletList', 'codeBlock', 'heading', 'horizontalRule', 'orderedList', 'paragraph',
+		'blockquote', 'bulletList', 'codeBlock', 'diagram', 'heading', 'horizontalRule', 'orderedList', 'paragraph',
 		'proposedBlock', 'table', 'taskList'
 	]);
 	for (const type of BLOCK_TYPES) {
